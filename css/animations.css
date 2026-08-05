@@ -1,0 +1,102 @@
+/* ==========================================================================
+   EDORA ANIMATIONS - KEYFRAMES, REVEAL STAGGER & ACCESSIBILITY OVERRIDES
+   ========================================================================== */
+
+/* Scroll & Entrance Reveal Base Classes */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s var(--ease-out-expo), transform 0.75s var(--ease-out-expo);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger Delays for Grids */
+.stagger-1 { transition-delay: 0.08s; }
+.stagger-2 { transition-delay: 0.16s; }
+.stagger-3 { transition-delay: 0.24s; }
+.stagger-4 { transition-delay: 0.32s; }
+
+/* Text Split Line Reveal Animation */
+.split-line {
+  overflow: hidden;
+  display: block;
+}
+
+.split-line-inner {
+  display: block;
+  transform: translateY(105%);
+  transition: transform 0.85s var(--ease-out-expo);
+  will-change: transform;
+}
+
+.split-line.is-visible .split-line-inner {
+  transform: translateY(0%);
+}
+
+/* Metallic Shimmer Badge Keyframes */
+@keyframes shimmer-sweep {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Subtle Lighting Glow Keyframes */
+@keyframes soft-glow-pulse {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.08);
+  }
+}
+
+.ambient-light-glow {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(217, 155, 54, 0.12) 0%, rgba(13, 50, 37, 0.05) 50%, transparent 70%);
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+  animation: soft-glow-pulse 10s infinite ease-in-out;
+}
+
+/* Magnetic Button Motion Smoothing */
+.btn-magnetic {
+  transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
+}
+
+/* Prefers Reduced Motion Accessibility Override */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  
+  .split-line-inner {
+    transform: none !important;
+  }
+
+  .ambient-light-glow {
+    animation: none !important;
+  }
+}

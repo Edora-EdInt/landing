@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edora — The Operating System for Schools</title>
+  <meta name="description" content="Edora is a modular, zero-baseline-fee operating system for Indian schools. Reduce school administrative costs and boost teacher productivity with modular attendance, report cards, fee tracking, and parent communication.">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <!-- JS Libraries via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  
+  <!-- Custom JS Modules -->
+  <script src="js/webgl-background.js" defer></script>
+  <script src="js/cursor.js" defer></script>
+  <script src="js/motion.js" defer></script>
+  <script src="js/interactive.js" defer></script>
+  <script src="js/modal.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+
+  <!-- Full-Screen Procedural Animated WebGL Canvas -->
+  <canvas id="webgl-canvas" style="position:fixed; top:0; left:0; width:100vw; height:100vh; z-index:-1; pointer-events:none;"></canvas>
+
+  <!-- Cinematic Grain Texture Overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Precision Custom Cursor Elements -->
+  <div class="custom-cursor-dot" aria-hidden="true"></div>
+  <div class="custom-cursor-ring" aria-hidden="true"></div>
+
+  <!-- Ambient Light Glow Overlay (Zero Blobs, Pure Lighting Depth) -->
+  <div class="ambient-light-glow" style="top: -100px; right: -100px;" aria-hidden="true"></div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#" class="brand-logo" aria-label="Edora Home">
+        <div class="logo-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+        </div>
+        <span>Edora</span>
+        <span class="tag">School OS</span>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#modules">Modules</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#roadmap">Roadmap</a></li>
+          <li><a href="#trust">Trust</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Switch theme">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a href="#pilot" class="btn btn-primary btn-magnetic trigger-pilot-modal">Join the Pilot</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION 1: HERO -->
+    <section class="hero-section" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow-tag reveal-on-scroll">
+            <span class="dot"></span>
+            <span>Zero Baseline Fee • Modular Architecture</span>
+          </div>
+
+          <h1 class="hero-title reveal-on-scroll stagger-1">
+            The operating system <br><span class="highlight">built for Indian schools.</span>
+          </h1>
+
+          <p class="hero-subtitle reveal-on-scroll stagger-2">
+            Replace cluttered ERPs and fragmented WhatsApp groups with a single, modular platform. Install only the workflows your school needs—and pay only for what you actually use.
+          </p>
+
+          <div class="hero-cta-group reveal-on-scroll stagger-3">
+            <button class="btn btn-gold btn-magnetic trigger-pilot-modal">
+              Join the Pilot
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+            <a href="#problem" class="btn btn-secondary btn-magnetic">Talk to Us</a>
+          </div>
+
+          <div class="hero-trust-proof reveal-on-scroll stagger-4">
+            <div class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-forest-600)" stroke-width="2">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Zero Upfront Platform Fee</span>
+            </div>
+            <div class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-forest-600)" stroke-width="2">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Free Instant Data Migration</span>
+            </div>
+            <div class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-forest-600)" stroke-width="2">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>CBSE / ICSE / IB Ready</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Signature Hero Transformation Visual Pin Area -->
+        <div class="transformation-pin-area" id="transformationPinArea" style="width: 100%;">
+          <div class="transformation-container reveal-on-scroll stagger-3">
+          <div class="transformation-header">
+            <div class="window-dots">
+              <div class="window-dot"></div>
+              <div class="window-dot"></div>
+              <div class="window-dot"></div>
+            </div>
+            <div class="transformation-switch-tabs">
+              <span class="switch-tab-btn active" id="switchYesterday">Yesterday (Manual Friction)</span>
+              <span class="switch-tab-btn" id="switchEdora">Edora OS (Automated)</span>
+            </div>
+            <div style="font-family:var(--font-mono); font-size:0.75rem; color:var(--text-tertiary); display:flex; align-items:center; gap:0.35rem;">
+              <span>Scroll to automate</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+            </div>
+          </div>
+
+          <div class="transformation-stage">
+            <!-- Yesterday View (Cluttered Register) -->
+            <div class="state-yesterday" id="stateYesterday">
+              <div class="clutter-card">
+                <span class="stamp">OVERDUE</span>
+                <strong style="display:block; margin-bottom:0.25rem;">Paper Attendance Register</strong>
+                <p style="font-size:0.825rem; margin-bottom:0.5rem;">34 paper sheets missing for Grade 8B. Teacher spends 25 mins manually calculating monthly attendance totals.</p>
+                <small style="color:#a83232; font-weight:600;">Manual Error Rate: ~12%</small>
+              </div>
+
+              <div class="clutter-card">
+                <span class="stamp">DISJOINTED</span>
+                <strong style="display:block; margin-bottom:0.25rem;">WhatsApp Fee Chasing</strong>
+                <p style="font-size:0.825rem; margin-bottom:0.5rem;">Principal receiving 120+ unorganized UPI screenshots. Staff spends 4 days matching bank statements.</p>
+                <small style="color:#a83232; font-weight:600;">Reconciliation Delay: 14 Days</small>
+              </div>
+            </div>
+
+            <!-- Edora View (Clean OS Automation) -->
+            <div class="state-edora hidden" id="stateEdora">
+              <div class="edora-live-widget">
+                <div class="widget-header">
+                  <strong style="font-size:0.95rem;">Attendance Automation</strong>
+                  <div class="status-indicator">
+                    <span class="pulse"></span>
+                    <span>1-Tap Live Sync</span>
+                  </div>
+                </div>
+                <div style="font-family:var(--font-mono); font-size:1.85rem; font-weight:700; color:var(--color-forest-700); margin-bottom:0.25rem;">
+                  98.4%
+                </div>
+                <p style="font-size:0.825rem; color:var(--text-tertiary);">1,240 Students checked in via batch sync. 16 instant SMS/WhatsApp alerts sent to absent parents.</p>
+              </div>
+
+              <div class="edora-live-widget">
+                <div class="widget-header">
+                  <strong style="font-size:0.95rem;">Automated Fee Ledger</strong>
+                  <div class="status-indicator">
+                    <span class="pulse"></span>
+                    <span>Auto UPI Match</span>
+                  </div>
+                </div>
+                <div style="font-family:var(--font-mono); font-size:1.85rem; font-weight:700; color:var(--color-amber-500); margin-bottom:0.25rem;">
+                  ₹4.20 Lakhs
+                </div>
+                <p style="font-size:0.825rem; color:var(--text-tertiary);">Collected automatically today with zero manual reconciliation. Auto-receipts dispatched instantly.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: THE HIDDEN COST OF FRAGMENTED SOFTWARE -->
+    <section class="section" id="problem" style="background: var(--bg-secondary);">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow-tag">
+            <span class="dot"></span>
+            <span>The Reality in Indian Classrooms</span>
+          </div>
+          <h2 class="section-title">The hidden cost of fragmented software.</h2>
+          <p class="section-desc">
+            Most school software wasn't designed for teachers—it was designed for software vendors selling annual license bundles. Teachers end up doing double data entry, and principals chase reconciliation across 4 different apps.
+          </p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card reveal-on-scroll stagger-1">
+            <div class="stat-number" data-count="14" data-suffix=" hrs">0</div>
+            <div class="stat-label">Lost Per Teacher Every Week</div>
+            <div class="stat-subtext">Spent compiling paper marks, physical registers, and manual report card tabulations instead of teaching.</div>
+          </div>
+
+          <div class="stat-card reveal-on-scroll stagger-2">
+            <div class="stat-number" data-count="38" data-suffix="%">0</div>
+            <div class="stat-label">Delayed Term Fee Collections</div>
+            <div class="stat-subtext">Caused by friction in manual paper receipts, cash handling, and lack of direct WhatsApp payment links.</div>
+          </div>
+
+          <div class="stat-card reveal-on-scroll stagger-3">
+            <div class="stat-number" data-count="4" data-prefix=" " data-suffix="+">0</div>
+            <div class="stat-label">Fragmented Apps Per School</div>
+            <div class="stat-subtext">Separate software for attendance, fees, exams, and communication creating siloed data and duplicate work.</div>
+          </div>
+        </div>
+
+        <div class="sourcing-note-box reveal-on-scroll">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="2" style="flex-shrink:0;">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <div>
+            <strong>Honest Sourcing Note:</strong> These figures are based on preliminary survey estimates across 28 pilot schools in Tamil Nadu, Karnataka, and Maharashtra during early co-design workshops, not a general marketing study.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: HOW EDORA SIMPLIFIES OPERATIONS -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow-tag">
+            <span class="dot"></span>
+            <span>Operating Philosophy</span>
+          </div>
+          <h2 class="section-title">How Edora simplifies school operations.</h2>
+          <p class="section-desc">
+            Instead of locking your school into bloated, expensive multi-year contracts, Edora operates like building blocks.
+          </p>
+        </div>
+
+        <div class="features-three-grid">
+          <div class="feature-grid-card reveal-on-scroll stagger-1">
+            <h3 style="margin-bottom:0.75rem;">1. Zero Baseline Fee</h3>
+            <p>You pay zero platform setup fees or static annual maintenance. If a module isn't used during summer vacations, you don't pay for it.</p>
+          </div>
+          <div class="feature-grid-card reveal-on-scroll stagger-2">
+            <h3 style="margin-bottom:0.75rem;">2. Independent Modules</h3>
+            <p>Already have an exam software you love? Keep it. Plug in Edora only for WhatsApp Fee Tracking and Parent Broadcasts.</p>
+          </div>
+          <div class="feature-grid-card reveal-on-scroll stagger-3">
+            <h3 style="margin-bottom:0.75rem;">3. Instant Data Control</h3>
+            <p>Your student data remains 100% yours. Export complete databases to Excel or JSON anytime with a single click. Zero lock-in.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: CURRENT MVP CAPABILITIES -->
+    <section class="section" id="modules" style="background: var(--bg-secondary);">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow-tag">
+            <span class="dot"></span>
+            <span>MVP Core Focus</span>
+          </div>
+          <h2 class="section-title">Current MVP capabilities.</h2>
+          <p class="section-desc">
+            We focus on doing four core administrative workflows exceptionally well before expanding.
+          </p>
+        </div>
+
+        <div class="modules-tabs">
+          <button class="tab-btn active" data-tab="attendance">Smart Attendance</button>
+          <button class="tab-btn" data-tab="reports">CBSE/ICSE Report Cards</button>
+          <button class="tab-btn" data-tab="fees">Automated Fee Ledger</button>
+          <button class="tab-btn" data-tab="parent">Multi-lingual Parent Connect</button>
+        </div>
+
+        <!-- Attendance Panel -->
+        <div class="module-display-card" id="module-attendance">
+          <div>
+            <div class="eyebrow-tag" style="margin-bottom:0.75rem;">Module 01</div>
+            <h3>Smart Attendance & Drop Alerts</h3>
+            <p style="margin-top:0.75rem;">Take class attendance in 30 seconds via teacher mobile app or biometric gateway. Automatically notify absent parents via WhatsApp in their native language.</p>
+            <ul class="module-feature-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Batch check-in for 40+ students in one tap</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Instant WhatsApp drop alerts (Tamil, Hindi, English)</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Automated monthly attendance percentage ledger</span>
+              </li>
+            </ul>
+          </div>
+          <div style="background:var(--bg-primary); border:1px solid var(--border-medium); border-radius:var(--radius-md); padding:2rem;">
+            <div style="font-family:var(--font-mono); font-size:0.825rem; color:var(--text-tertiary); margin-bottom:1rem;">LIVE PREVIEW: CLASS 9A</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:0.75rem 0; border-bottom:1px solid var(--border-subtle);">
+              <span>Ananya R. (Roll 01)</span>
+              <span style="color:#2a9d8f; font-weight:700; font-family:var(--font-mono);">PRESENT</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:0.75rem 0; border-bottom:1px solid var(--border-subtle);">
+              <span>Karthik M. (Roll 02)</span>
+              <span style="color:#e76f51; font-weight:700; font-family:var(--font-mono);">ABSENT (WhatsApp Sent)</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:0.75rem 0;">
+              <span>Priya S. (Roll 03)</span>
+              <span style="color:#2a9d8f; font-weight:700; font-family:var(--font-mono);">PRESENT</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Report Cards Panel -->
+        <div class="module-display-card" id="module-reports" style="display:none;">
+          <div>
+            <div class="eyebrow-tag" style="margin-bottom:0.75rem;">Module 02</div>
+            <h3>CBSE, ICSE & NEP 2020 Report Cards</h3>
+            <p style="margin-top:0.75rem;">Say goodbye to broken Excel formulas. Enter subject marks once, and Edora automatically generates board-compliant digital report cards with grade calculations.</p>
+            <ul class="module-feature-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Automated CCE & 9-point grading scale calculations</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>1-Click PDF batch generation for printing</span>
+              </li>
+            </ul>
+          </div>
+          <div style="background:var(--bg-primary); border:1px solid var(--border-medium); border-radius:var(--radius-md); padding:2rem;">
+            <div style="font-family:var(--font-mono); font-size:0.825rem; color:var(--text-tertiary); margin-bottom:1rem;">PREVIEW: NEP 2020 GRADE CARD</div>
+            <div style="font-family:var(--font-serif); font-size:1.25rem; margin-bottom:0.5rem;">Term 1 Academic Evaluation</div>
+            <div style="font-family:var(--font-mono); font-size:0.9rem; color:var(--color-forest-700);">Overall Grade: A1 (94.2%) • Passed</div>
+          </div>
+        </div>
+
+        <!-- Fee Ledger Panel -->
+        <div class="module-display-card" id="module-fees" style="display:none;">
+          <div>
+            <div class="eyebrow-tag" style="margin-bottom:0.75rem;">Module 03</div>
+            <h3>Automated Fee Ledger & UPI Collections</h3>
+            <p style="margin-top:0.75rem;">Send direct UPI & netbanking payment links via WhatsApp to parents. Payments reconcile automatically in real time without staff intervention.</p>
+            <ul class="module-feature-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Direct WhatsApp payment reminder links</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Zero manual bank statement matching</span>
+              </li>
+            </ul>
+          </div>
+          <div style="background:var(--bg-primary); border:1px solid var(--border-medium); border-radius:var(--radius-md); padding:2rem;">
+            <div style="font-family:var(--font-mono); font-size:0.825rem; color:var(--text-tertiary); margin-bottom:1rem;">REALTIME LEDGER STATUS</div>
+            <div style="font-size:1.5rem; font-weight:700; color:var(--color-amber-500); font-family:var(--font-mono);">₹18.40 Lakhs Collected</div>
+            <p style="font-size:0.85rem; color:var(--text-tertiary); margin-top:0.25rem;">0 Unmatched receipts • Auto-reconciled via UPI</p>
+          </div>
+        </div>
+
+        <!-- Parent Connect Panel -->
+        <div class="module-display-card" id="module-parent" style="display:none;">
+          <div>
+            <div class="eyebrow-tag" style="margin-bottom:0.75rem;">Module 04</div>
+            <h3>Multi-lingual Parent Connect</h3>
+            <p style="margin-top:0.75rem;">Send official school circulars, event announcements, and emergency notices directly to parents in English, Tamil, Hindi, or Kannada.</p>
+            <ul class="module-feature-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>1-Click broadcast translation to native languages</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Read receipt delivery analytics</span>
+              </li>
+            </ul>
+          </div>
+          <div style="background:var(--bg-primary); border:1px solid var(--border-medium); border-radius:var(--radius-md); padding:2rem;">
+            <div style="font-family:var(--font-mono); font-size:0.825rem; color:var(--text-tertiary); margin-bottom:1rem;">BROADCAST LOG: TAMIL NADU REGION</div>
+            <p style="font-size:0.9rem; font-weight:600; margin-bottom:0.25rem;">"பள்ளி விடுமுறை அறிவிப்பு (School Holiday Notice)"</p>
+            <span style="font-family:var(--font-mono); font-size:0.8rem; color:#2a9d8f;">Delivered to 1,420 Parents (99.1% Read)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: MODULAR PRICING & SAVINGS CALCULATOR -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow-tag">
+            <span class="dot"></span>
+            <span>Transparent Pricing Model</span>
+          </div>
+          <h2 class="section-title">Modular pricing—pay only for what you use.</h2>
+          <p class="section-desc">
+            No baseline platform fees. No hidden setup costs. Drag the sliders below to calculate how much your school saves compared to traditional legacy ERP contracts.
+          </p>
+        </div>
+
+        <div class="calculator-card">
+          <div>
+            <h3 style="margin-bottom:1.5rem;">Configure Your School Size</h3>
+            
+            <div class="range-group">
+              <div class="range-label-row">
+                <label for="studentRange" style="font-weight:600;">Total Student Strength</label>
+                <span class="range-val" id="studentValDisplay">1,200 Students</span>
+              </div>
+              <input type="range" id="studentRange" min="200" max="5000" step="100" value="1200">
+            </div>
+
+            <div style="margin-top:2rem;">
+              <label style="font-weight:600; display:block; margin-bottom:0.75rem;">Select Required Modules</label>
+              
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
+                <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.9rem; cursor:pointer;">
+                  <input type="checkbox" class="calc-module-checkbox" checked style="accent-color:var(--color-forest-700);">
+                  <span>Smart Attendance</span>
+                </label>
+                <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.9rem; cursor:pointer;">
+                  <input type="checkbox" class="calc-module-checkbox" checked style="accent-color:var(--color-forest-700);">
+                  <span>Report Cards</span>
+                </label>
+                <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.9rem; cursor:pointer;">
+                  <input type="checkbox" class="calc-module-checkbox" checked style="accent-color:var(--color-forest-700);">
+                  <span>Automated Fee Ledger</span>
+                </label>
+                <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.9rem; cursor:pointer;">
+                  <input type="checkbox" class="calc-module-checkbox" checked style="accent-color:var(--color-forest-700);">
+                  <span>Parent Connect</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-summary-panel">
+            <div>
+              <span style="font-family:var(--font-mono); font-size:0.825rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted-dark);">ESTIMATED ANNUAL SAVINGS</span>
+              <div class="savings-highlight" id="estimatedSavingsDisplay">₹3.24 Lakhs/yr</div>
+              <p style="font-size:0.875rem; color:var(--text-muted-dark); margin-bottom:1.5rem;">Compared to typical ₹420/student legacy ERP licenses in India.</p>
+            </div>
+
+            <div>
+              <div style="display:flex; justify-content:space-between; padding-top:1rem; border-top:1px solid var(--border-dark); font-size:0.9rem;">
+                <span>Edora Effective Cost:</span>
+                <strong id="costPerStudentDisplay" style="color:var(--color-amber-300); font-family:var(--font-mono);">₹180/student/yr</strong>
+              </div>
+              <button class="btn btn-gold trigger-pilot-modal" style="width:100%; margin-top:1.25rem;">Request Custom School Quote</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: PRODUCT ECOSYSTEM -->
+    <section class="section" id="ecosystem" style="background:var(--bg-secondary);">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow-tag">
+            <span class="dot"></span>
+            <span>Unified Architecture</span>
+          </div>
+          <h2 class="section-title">One connected ecosystem.</h2>
+          <p class="section-desc">
+            All modules communicate through a single secure data layer, eliminating duplicate student profiles and out-of-sync records.
+          </p>
+        </div>
+
+        <div style="background:var(--bg-surface); border:1px solid var(--border-medium); border-radius:var(--radius-lg); padding:3rem; text-align:center;">
+          <div style="display:inline-flex; align-items:center; gap:1rem; padding:0.75rem 1.5rem; background:var(--bg-secondary); border-radius:var(--radius-full); font-family:var(--font-mono); font-size:0.9rem; font-weight:600; color:var(--color-forest-700); margin-bottom:2rem;">
+            Unified School Data Core (Encrypted & DPDP Compliant)
+          </div>
+          
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:1.5rem;">
+            <div style="padding:1.5rem; border:1px solid var(--border-subtle); border-radius:var(--radius-md);">
+              <strong style="display:block; margin-bottom:0.5rem;">Student Profile Core</strong>
+              <small style="color:var(--text-tertiary);">Single source of truth</small>
+            </div>
+            <div style="padding:1.5rem; border:1px solid var(--border-subtle); border-radius:var(--radius-md);">
+              <strong style="display:block; margin-bottom:0.5rem;">Staff & Teacher Ledger</strong>
+              <small style="color:var(--text-tertiary);">Role-based permissions</small>
+            </div>
+            <div style="padding:1.5rem; border:1px solid var(--border-subtle); border-radius:var(--radius-md);">
+              <strong style="display:block; margin-bottom:0.5rem;">Communication Gateway</strong>
+              <small style="color:var(--text-tertiary);">WhatsApp & SMS Router</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: FUTURE ROADMAP -->
+    <section class="section" id="roadmap">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow-tag">
+            <span class="dot"></span>
+            <span>Vision & Roadmap</span>
+          </div>
+          <h2 class="section-title">Building the future of school intelligence.</h2>
+          <p class="section-desc">
+            Here is a brief glimpse into what our engineering team is building next.
+          </p>
+        </div>
+
+        <div class="roadmap-grid">
+          <div class="roadmap-card">
+            <div class="shimmer-badge">IN DEVELOPMENT</div>
+            <h3>ML-Driven Adaptive Assessment Engine</h3>
+            <p style="font-size:0.925rem; margin-top:0.5rem;">Automated diagnostic test generation that pinpoints individual student learning gaps across STEM subjects.</p>
+          </div>
+
+          <div class="roadmap-card">
+            <div class="shimmer-badge">Q3 2026 ROADMAP</div>
+            <h3>Academic Intelligence & Analytics</h3>
+            <p style="font-size:0.925rem; margin-top:0.5rem;">Predictive insights for principals to track class-wide academic trends before term board examinations.</p>
+          </div>
+
+          <div class="roadmap-card">
+            <div class="shimmer-badge">Q4 2026 ROADMAP</div>
+            <h3>Frictionless Free Data Migration</h3>
+            <p style="font-size:0.925rem; margin-top:0.5rem;">One-click automated migration script to import historical data seamlessly from legacy ERPs with zero downtime.</p>
+          </div>
+
+          <div class="roadmap-card">
+            <div class="shimmer-badge">VISION 2027</div>
+            <h3>Student Extracurricular Discovery Platform</h3>
+            <p style="font-size:0.925rem; margin-top:0.5rem;">A holistic student portfolio builder tracking sports, arts, and olympiad achievements outside traditional academics.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: WHY SCHOOLS CAN TRUST EDORA -->
+    <section class="section" id="trust" style="background:var(--bg-secondary);">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow-tag">
+            <span class="dot"></span>
+            <span>Built for Reliability</span>
+          </div>
+          <h2 class="section-title">Why schools can trust Edora.</h2>
+          <p class="section-desc">
+            We understand school management in India is risk-averse. We designed Edora to eliminate migration risk completely.
+          </p>
+        </div>
+
+        <div class="trust-grid">
+          <div class="trust-card">
+            <h3>Modular Low-Risk Adoption</h3>
+            <p style="margin-top:0.5rem;">Start by testing a single module in one grade. Expand to the full school only when your teachers love using it.</p>
+          </div>
+
+          <div class="trust-card">
+            <h3>Free Data Migration (In & Out)</h3>
+            <p style="margin-top:0.5rem;">We handle data migration from your existing software for free. If you ever decide to leave, export all data in 1 click.</p>
+          </div>
+
+          <div class="trust-card">
+            <h3>Built with Principal & Teacher Input</h3>
+            <p style="margin-top:0.5rem;">Designed through hands-on workshops with principals and headmasters across CBSE, ICSE, IB, and Tamil-medium schools.</p>
+            <div class="board-logos-row">
+              <span class="board-badge">CBSE</span>
+              <span class="board-badge">ICSE</span>
+              <span class="board-badge">IB World</span>
+              <span class="board-badge">Tamil Nadu Board</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 9: PILOT PROGRAMME INVITATION -->
+    <section class="section" id="pilot">
+      <div class="container">
+        <div class="pilot-banner-card">
+          <div class="eyebrow-tag" style="background:rgba(255,255,255,0.1); color:#ffffff; border-color:rgba(255,255,255,0.2);">
+            <span class="dot"></span>
+            <span>PILOT PROGRAMME INVITATION</span>
+          </div>
+          <h2>Transform your school administration without lock-in.</h2>
+          <p style="color:#d0e0d8; max-width:620px; margin:0 auto 2.25rem;">
+            We are accepting a selective cohort of 15 progressive schools across India for our guided pilot program. Get hands-on onboarding support, customized report templates, and locked-in preferential pricing.
+          </p>
+          <button class="btn btn-gold btn-magnetic trigger-pilot-modal" style="font-size:1.05rem; padding:1rem 2.25rem;">
+            Apply for Pilot Access
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 10: FINAL CTA & FOOTER -->
+    <footer style="background:var(--bg-dark-panel); color:var(--text-on-dark); padding:4rem 0 2rem; border-top:1px solid var(--border-dark);">
+      <div class="container">
+        <div style="display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:3rem; margin-bottom:3rem;">
+          <div>
+            <a href="#" class="brand-logo" style="color:#ffffff; margin-bottom:1rem;">
+              <div class="logo-mark">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                  <polyline points="2 17 12 22 22 17"></polyline>
+                  <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+              </div>
+              <span>Edora</span>
+            </a>
+            <p style="color:var(--text-muted-dark); font-size:0.9rem; max-width:320px;">
+              The operating system for schools. Reducing administrative burden, empowering teachers, zero baseline fee.
+            </p>
+          </div>
+
+          <div>
+            <strong style="display:block; margin-bottom:1rem; font-family:var(--font-mono); font-size:0.825rem; color:var(--color-amber-400); text-transform:uppercase;">Modules</strong>
+            <ul style="list-style:none; line-height:2.2; font-size:0.9rem; color:var(--text-muted-dark);">
+              <li><a href="#modules" style="color:inherit; text-decoration:none;">Smart Attendance</a></li>
+              <li><a href="#modules" style="color:inherit; text-decoration:none;">Report Cards</a></li>
+              <li><a href="#modules" style="color:inherit; text-decoration:none;">Fee Ledger</a></li>
+              <li><a href="#modules" style="color:inherit; text-decoration:none;">Parent Connect</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <strong style="display:block; margin-bottom:1rem; font-family:var(--font-mono); font-size:0.825rem; color:var(--color-amber-400); text-transform:uppercase;">Trust & Legal</strong>
+            <ul style="list-style:none; line-height:2.2; font-size:0.9rem; color:var(--text-muted-dark);">
+              <li><a href="#trust" style="color:inherit; text-decoration:none;">Data Privacy (DPDP)</a></li>
+              <li><a href="#trust" style="color:inherit; text-decoration:none;">Free Data Migration</a></li>
+              <li><a href="#trust" style="color:inherit; text-decoration:none;">Educator Council</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <strong style="display:block; margin-bottom:1rem; font-family:var(--font-mono); font-size:0.825rem; color:var(--color-amber-400); text-transform:uppercase;">Contact</strong>
+            <p style="font-size:0.9rem; color:var(--text-muted-dark); margin-bottom:0.5rem;">pilots@edora.in</p>
+            <p style="font-size:0.9rem; color:var(--text-muted-dark);">Bengaluru & Chennai, India</p>
+          </div>
+        </div>
+
+        <div style="padding-top:2rem; border-top:1px solid var(--border-dark); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; font-size:0.825rem; color:var(--text-muted-dark); font-family:var(--font-mono);">
+          <span>© 2026 Edora Technologies Pvt. Ltd. All rights reserved.</span>
+          <span>Crafted for Indian School Leaders</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- PILOT APPLICATION MODAL DIALOG -->
+  <div class="modal-backdrop" id="pilotModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button class="modal-close-btn" id="closeModalBtn" aria-label="Close dialog">&times;</button>
+      
+      <div id="pilotFormContainer">
+        <h3 id="modalTitle" style="margin-bottom:0.5rem;">Apply for Edora Pilot Program</h3>
+        <p style="font-size:0.925rem; color:var(--text-secondary); margin-bottom:1.5rem;">Join our early cohort of schools. Zero setup fee, direct onboarding support.</p>
+
+        <form id="pilotForm">
+          <div class="form-group">
+            <label for="schoolName">School Name</label>
+            <input type="text" id="schoolName" class="form-control" placeholder="e.g. St. Joseph's Higher Secondary School" required>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+            <div class="form-group">
+              <label for="boardType">Affiliation Board</label>
+              <select id="boardType" class="form-control" required>
+                <option value="CBSE">CBSE</option>
+                <option value="ICSE">ICSE / ISC</option>
+                <option value="IB">IB / Cambridge</option>
+                <option value="State">State Board (Tamil Nadu / Karnataka)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="studentCountInput">Student Count</label>
+              <input type="number" id="studentCountInput" class="form-control" placeholder="e.g. 1200" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="contactName">Your Name & Role</label>
+            <input type="text" id="contactName" class="form-control" placeholder="e.g. Sr. Mary / Principal" required>
+          </div>
+
+          <div class="form-group">
+            <label for="phoneEmail">Mobile / WhatsApp Number</label>
+            <input type="text" id="phoneEmail" class="form-control" placeholder="+91 98765 43210" required>
+          </div>
+
+          <button type="submit" class="btn btn-gold" style="width:100%; margin-top:1rem; padding:0.9rem;">Submit Pilot Request</button>
+        </form>
+
+        <div id="modalSuccessMessage" style="display:none; text-align:center; padding:2rem 0;">
+          <div style="width:48px; height:48px; background:rgba(42,157,143,0.15); color:#2a9d8f; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; margin-bottom:1rem;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </div>
+          <h3>Application Received!</h3>
+          <p style="margin-top:0.5rem; color:var(--text-secondary);">Our school onboarding lead will reach out to schedule a brief 15-minute walkthrough.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
