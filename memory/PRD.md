@@ -73,6 +73,17 @@ Contact: admin.edora@gmail.com. Form uses mailto action (no backend wiring in th
 - Fixed HIGH bug from testing: success message moved outside the <form> so it shows after submit.
 
 ## Backlog / Next
+
+## Phase 4 — Admin badge + CSV export + mobile menu — 2026-06-21
+- Mobile menu: nav-toggle button (<=720px) opens #mobile-menu with Product/Pricing/FAQ;
+  closes on link click, Escape, and outside click; aria-expanded managed. Desktop unchanged.
+- Admin new-application badge (/admin.html): "N new since last sign-in" using localStorage
+  edora_admin_last_seen + a per-session baseline (sessionStorage) so it persists across refresh
+  and resets on sign-out / new session.
+- Admin CSV export: "Download CSV" -> edora-pilot-applications.csv (RFC-4180 quoted), disabled
+  when no applications.
+- Testing agent iteration_2: 20/20 assertions passed, no bugs. Applied 2 polish nits after
+  (badge refresh-persistence, mobile menu Escape/outside-close) and self-verified.
 - P0: Visual design pass (Phase 2) — apply real styling/brand. Reference backup styled site.
 - P1: Wire pilot form to a real backend/endpoint or form service instead of mailto.
 - P1: SEO/meta, favicon, OG image once design is set.

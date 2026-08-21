@@ -19,12 +19,24 @@
   <nav class="nav" data-testid="nav">
     <div class="wrap nav-inner">
       <a class="brand" href="#top" data-testid="nav-brand">Edora</a>
-      <div class="nav-links">
-        <a href="#product" data-testid="nav-product">Product</a>
-        <a href="#pricing" data-testid="nav-pricing">Pricing</a>
-        <a href="#faq" data-testid="nav-faq">FAQ</a>
-        <a class="btn btn-accent btn-sm" href="#pilot" data-testid="nav-cta">Join the pilot</a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="#product" data-testid="nav-product">Product</a>
+          <a href="#pricing" data-testid="nav-pricing">Pricing</a>
+          <a href="#faq" data-testid="nav-faq">FAQ</a>
+          <a class="btn btn-accent btn-sm" href="#pilot" data-testid="nav-cta">Join the pilot</a>
+        </div>
+        <button class="nav-toggle" data-testid="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
       </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu" data-testid="mobile-menu">
+      <a href="#product" data-testid="mobile-nav-product">Product</a>
+      <a href="#pricing" data-testid="mobile-nav-pricing">Pricing</a>
+      <a href="#faq" data-testid="mobile-nav-faq">FAQ</a>
     </div>
   </nav>
 
@@ -360,6 +372,34 @@
       } else {
         reveals.forEach(function (el) { el.classList.add("is-visible"); });
         if (moduleSystem) moduleSystem.classList.add("is-docked");
+      }
+
+      /* ---- mobile menu ---- */
+      var navToggle = document.querySelector('[data-testid="nav-toggle"]');
+      var mobileMenu = document.getElementById("mobile-menu");
+      if (navToggle && mobileMenu) {
+        function closeMenu() {
+          mobileMenu.classList.remove("open");
+          navToggle.setAttribute("aria-expanded", "false");
+          navToggle.setAttribute("aria-label", "Open menu");
+        }
+        navToggle.addEventListener("click", function () {
+          var open = mobileMenu.classList.toggle("open");
+          navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+          navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        mobileMenu.querySelectorAll("a").forEach(function (a) {
+          a.addEventListener("click", closeMenu);
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && mobileMenu.classList.contains("open")) closeMenu();
+        });
+        document.addEventListener("click", function (e) {
+          if (mobileMenu.classList.contains("open") &&
+              !mobileMenu.contains(e.target) && !navToggle.contains(e.target)) {
+            closeMenu();
+          }
+        });
       }
 
       /* ---- pilot application form ---- */

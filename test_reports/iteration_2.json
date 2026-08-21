@@ -1,0 +1,28 @@
+{
+  "summary": "Frontend-only verification of 3 new features on the Edora static site via the external preview host (375px + 1440px Playwright runs). (1) Mobile menu: nav-toggle visible & 44x44 at 375px, desktop Product/Pricing/FAQ links hidden, click opens #mobile-menu with all 3 mobile links, aria-expanded/aria-label flip true/Close and back, second click closes, clicking mobile-nav-pricing scrolls to #pricing (scrollY 5028, hash #pricing) AND closes the panel; at 1440px nav-toggle and mobile-menu are hidden and the 4 desktop nav links show. (2) New-application badge: fresh localStorage -> first sign-in shows '3 new since last sign-in' (== total apps) and writes edora_admin_last_seen; sign out + sign in again with no new submissions -> badge hidden; submitting a new application from the landing form then re-entering /admin.html -> badge shows '1 new since last sign-in'. (3) CSV export: enabled with apps, downloads edora-pilot-applications.csv with exact header 'name,school,board,email,message,created_at' + one row per application; values containing commas and quotes are correctly escaped (\"TEST_QA \"\"Comma, School\"\"\"); with 0 applications (route-mocked empty response) the button is disabled and the empty state renders. Regression: pilot form submits successfully and data-testid=pilot-status success message is now VISIBLE (iteration_1 HIGH bug fixed); GET /api/pilot-applications returns 401 without auth. All 20 assertions passed - no new bugs found.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Landing nav @375px", "issues": ["Nit (non-blocking): the mobile menu only closes via the toggle or a link click - no Escape-key or outside-click/backdrop dismissal.", "Nit: opening the panel pushes hero content down rather than overlaying; visually fine but a tall menu on very short viewports shifts layout."]},
+      {"screen": "Admin dashboard", "issues": ["Nit (by design?): updateBadge() rewrites edora_admin_last_seen on every render, so a simple page refresh (without signing out) clears the badge immediately - the 'N new' signal is single-view only."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/backend_test.py"],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "admin.html toCSV() correctly RFC-4180 quotes fields containing , \" CR/LF and doubles inner quotes - verified against a live row with both.",
+    "admin.html: exportBtn has no explicit disabled attribute in markup; it is only disabled by renderTable(). Between page load and the fetch resolving the button is enabled but currentApps is empty, so a click is a silent no-op (guarded by `if (!currentApps.length) return`). Harmless, but adding `disabled` in the HTML would be cleaner.",
+    "admin.html updateBadge() writes last_seen unconditionally on every render (including refreshes), which is why the badge is one-shot; consider only updating it on explicit acknowledgement if persistence across refresh is desired.",
+    "index.html mobile menu: consider closing on Escape and on outside click for a11y completeness; aria-expanded/aria-controls/aria-label handling is otherwise correct."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "not tested this iteration (frontend-only request; auth-protection spot check passed)", "frontend": "100% (20/20 assertions across 3 features + regression)"},
+  "seed_data_creation": "Created 1 landing-form submission ('TEST_QA Badge' / 'TEST_QA \"Comma, School\"') to exercise the badge and CSV quoting; deleted afterwards via pymongo (pilot_applications back to the 3 pre-existing rows: John Abraham, Meera Iyer, Srijith A).",
+  "should_call_test_agent_after_fix": false,
+  "should_main_agent_self_test": true,
+  "test_credentials": "admin.edora@gmail.com / ueHNN-Pz2EJ-QYNYd (from /app/memory/test_credentials.md) - works",
+  "context_for_next_testing_agent": "Static HTML site (no React); always test through https://0136cf02-39a4-496d-8c31-f52a5c5b00ef.preview.emergentagent.com (local :3000 does not proxy /api). Mobile menu requires a true 375px viewport (nav-toggle is display:none above 720px). Badge state lives in localStorage key edora_admin_last_seen - clear it to re-test the 'first sign-in' case and reuse the same context for the 'no new' case. To test the CSV empty/disabled state, page.route-mock GET **/api/pilot-applications with {count:0,applications:[]}. Note when asserting CSV line endings: reading the download in Python text mode translates CRLF to LF - open in binary ('rb') if you need to assert \\r\\n. Known unfixed backend hardening gaps from iteration_1 (email format validation, blank name/school accepted, no login rate limiting) were NOT re-tested this round.",
+  "rca_of_the_issue": "No defects found. The single in-run 'FAIL csv export' line in the Playwright log was a test-script artifact (splitting on \\r\\n after Python's universal-newline translation), not an application bug - the printed CSV content was verified correct."
+}

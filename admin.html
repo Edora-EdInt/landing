@@ -34,6 +34,7 @@
     th { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
     td.muted-cell { color: var(--muted); }
     .count-tag { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .new-badge { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: #1A1A1A; background: var(--accent); padding: 5px 10px; border-radius: 999px; }
     .empty { padding: 48px; text-align: center; color: var(--muted); border: 1px dashed var(--border); border-radius: var(--radius); }
     .err { color: #B4453C; font-family: var(--mono); font-size: 0.82rem; margin-top: 6px; min-height: 1.1em; }
     .hidden { display: none; }
@@ -67,8 +68,10 @@
         <p class="eyebrow" style="margin-bottom:10px;">Edora admin</p>
         <h1>Pilot applications</h1>
       </div>
-      <div style="display:flex;align-items:center;gap:18px;">
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
         <span class="count-tag" data-testid="admin-count"></span>
+        <span class="new-badge hidden" data-testid="admin-new-badge"></span>
+        <button class="btn btn-sm" id="export-btn" data-testid="admin-export">Download CSV</button>
         <button class="btn btn-sm" id="logout-btn" data-testid="admin-logout">Sign out</button>
       </div>
     </div>
@@ -88,6 +91,11 @@
       var logoutBtn = document.getElementById("logout-btn");
       var mount = document.getElementById("table-mount");
       var countTag = document.querySelector('[data-testid="admin-count"]');
+      var newBadge = document.querySelector('[data-testid="admin-new-badge"]');
+      var exportBtn = document.getElementById("export-btn");
+      var LASTSEEN = "edora_admin_last_seen";
+      var SESSION_BASELINE = "edora_admin_session_baseline";
+      var currentApps = [];
 
       function show(view) {
         loginView.classList.toggle("hidden", view !== "login");
@@ -104,7 +112,56 @@
         try { return new Date(iso).toLocaleString(); } catch (e) { return iso || ""; }
       }
 
+      function updateBadge(apps) {
+        // Establish this session's baseline once (survives refresh, resets on sign-out / new tab)
+        if (sessionStorage.getItem(SESSION_BASELINE) === null) {
+          var prev = localStorage.getItem(LASTSEEN);
+          sessionStorage.setItem(SESSION_BASELINE, prev || "");
+          localStorage.setItem(LASTSEEN, new Date().toISOString());
+        }
+        var baseline = sessionStorage.getItem(SESSION_BASELINE);
+        var baseT = baseline ? new Date(baseline).getTime() : 0;
+        var newCount = baseline
+          ? apps.filter(function (a) { return a.created_at && new Date(a.created_at).getTime() > baseT; }).length
+          : apps.length;
+        if (newCount > 0) {
+          newBadge.textContent = newCount + " new since last sign-in";
+          newBadge.classList.remove("hidden");
+        } else {
+          newBadge.classList.add("hidden");
+        }
+      }
+
+      function toCSV(apps) {
+        var headers = ["name", "school", "board", "email", "message", "created_at"];
+        function esc(v) {
+          v = v == null ? "" : String(v);
+          return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+        }
+        var lines = [headers.join(",")];
+        apps.forEach(function (a) {
+          lines.push(headers.map(function (h) { return esc(a[h]); }).join(","));
+        });
+        return lines.join("\r\n");
+      }
+
+      exportBtn.addEventListener("click", function () {
+        if (!currentApps.length) return;
+        var blob = new Blob([toCSV(currentApps)], { type: "text/csv;charset=utf-8;" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "edora-pilot-applications.csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+
       function renderTable(apps) {
+        currentApps = apps;
+        exportBtn.disabled = !apps.length;
+        updateBadge(apps);
         countTag.textContent = apps.length + (apps.length === 1 ? " application" : " applications");
         if (!apps.length) {
           mount.innerHTML = '<div class="empty" data-testid="admin-empty">No applications yet.</div>';
@@ -168,6 +225,7 @@
 
       logoutBtn.addEventListener("click", function () {
         localStorage.removeItem(KEY);
+        sessionStorage.removeItem(SESSION_BASELINE);
         show("login");
       });
 
