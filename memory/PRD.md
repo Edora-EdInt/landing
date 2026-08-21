@@ -33,6 +33,23 @@ review only — copy must be final, specific, no invented stats/testimonials/log
 
 Contact: admin.edora@gmail.com. Form uses mailto action (no backend wiring in this pass).
 
+## Phase 2 — Visual Design + FAQ + Live Form — 2026-06-21
+- Applied full visual design to approved copy (copy UNCHANGED). Design system:
+  bg #FAFAF8, dark #1A1A1A, muted #6B6B68, borders #E4E2DC/#33322E, single accent #C9A468 (flat).
+  Fonts: Fraunces (H1/H2 serif), Inter (body/UI), IBM Plex Mono (eyebrows/labels/data).
+  New CSS: /app/css/site.css. Old styled site's css/js no longer linked (backup preserved).
+- Signature element: 3 modules plugging into a dark "EDORA CORE" spine (connector lines + plug
+  notches); ERP = active/gold, assessment + extracurricular = dashed/muted "coming later".
+- Added honest FAQ section (data ownership, migration-out, pilot commitment).
+- Live form: FastAPI backend at /app/backend/server.py.
+  POST /api/pilot-applications (stores to MongoDB `edora_db.pilot_applications`),
+  GET /api/pilot-applications (admin read). Form posts via fetch to window.origin/api.
+  Verified end-to-end through the ingress (correct preview host = APP_URL in supervisord.conf).
+  NOTE: static site served by `frontend` program (python http.server on 3000) does NOT proxy
+  /api locally — /api only routes to backend via the external ingress. Email notification to
+  admin.edora@gmail.com is DEFERRED to Phase 3 (per user).
+- Static pass only: no scroll/hover animation yet (next step).
+
 ## Backlog / Next
 - P0: Visual design pass (Phase 2) — apply real styling/brand. Reference backup styled site.
 - P1: Wire pilot form to a real backend/endpoint or form service instead of mailto.

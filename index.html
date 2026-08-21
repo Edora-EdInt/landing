@@ -5,198 +5,376 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Edora — the operating system for schools</title>
   <meta name="description" content="Edora is a modular software suite for CBSE, ICSE, IB and Tamil-medium schools. Pay only for the modules you activate. Currently in early-access pilot." />
-  <!-- COPY / IA REVIEW PASS ONLY. No visual styling applied intentionally.
-       Plain black-on-white HTML, system fonts, no colors, no animation. -->
-  <style>
-    /* Reset to browser defaults on purpose — system font only, nothing else. */
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #000; background: #fff; }
-  </style>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/site.css" />
 </head>
-<body>
+<body id="top">
+
+  <!-- ============ NAV ============ -->
+  <nav class="nav" data-testid="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" data-testid="nav-brand">Edora</a>
+      <div class="nav-links">
+        <a href="#product" data-testid="nav-product">Product</a>
+        <a href="#pricing" data-testid="nav-pricing">Pricing</a>
+        <a href="#faq" data-testid="nav-faq">FAQ</a>
+        <a class="btn btn-accent btn-sm" href="#pilot" data-testid="nav-cta">Join the pilot</a>
+      </div>
+    </div>
+  </nav>
 
   <!-- ============ HERO ============ -->
-  <header data-testid="hero-section">
-    <p>Edora</p>
-    <h1>The operating system for schools.</h1>
-    <p>
-      Edora is a modular software suite for CBSE, ICSE, IB and Tamil-medium schools.
-      Start with the admin module that runs your day-to-day operations, and add more
-      modules only when you need them.
-    </p>
-    <p><a href="#pilot" data-testid="hero-cta"><strong>Join the pilot &rarr;</strong></a></p>
+  <header class="hero" data-testid="hero-section">
+    <div class="wrap">
+      <p class="eyebrow">Edora</p>
+      <h1>The operating system for schools.</h1>
+      <p class="lead">
+        Edora is a modular software suite for CBSE, ICSE, IB and Tamil-medium schools.
+        Start with the admin module that runs your day-to-day operations, and add more
+        modules only when you need them.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-accent" href="#pilot" data-testid="hero-cta">Join the pilot &rarr;</a>
+      </div>
+    </div>
   </header>
-
-  <hr />
 
   <!-- ============ PROBLEM ============ -->
   <section data-testid="problem-section">
-    <h2>Running a school is heavier than it should be</h2>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The problem</p>
+        <h2>Running a school is heavier than it should be</h2>
+      </div>
 
-    <h3>Teachers spend more time on paperwork than teaching</h3>
-    <p>
-      Attendance, marks entry, report cards, fee follow-ups, circulars, timetable changes —
-      most of it is still done by hand or across disconnected spreadsheets. That time comes
-      out of the classroom.
-    </p>
-
-    <h3>Operating costs keep climbing with no clear return</h3>
-    <p>
-      Schools pay for multiple overlapping tools — one for fees, another for communication,
-      another for records — plus the staff hours to keep them in sync. Fixed licences are
-      charged whether a feature is used or not.
-    </p>
-
-    <h3>Students have little access to activities beyond academics</h3>
-    <p>
-      Sports, arts, clubs and other extracurricular options are limited, informally tracked,
-      or simply unavailable — so students rarely get a structured way to discover and pursue
-      interests outside the syllabus.
-    </p>
+      <ol class="pain-list">
+        <li class="pain">
+          <span class="pain-num">01</span>
+          <div class="pain-body">
+            <h3>Teachers spend more time on paperwork than teaching</h3>
+            <p>
+              Attendance, marks entry, report cards, fee follow-ups, circulars, timetable changes —
+              most of it is still done by hand or across disconnected spreadsheets. That time comes
+              out of the classroom.
+            </p>
+          </div>
+        </li>
+        <li class="pain">
+          <span class="pain-num">02</span>
+          <div class="pain-body">
+            <h3>Operating costs keep climbing with no clear return</h3>
+            <p>
+              Schools pay for multiple overlapping tools — one for fees, another for communication,
+              another for records — plus the staff hours to keep them in sync. Fixed licences are
+              charged whether a feature is used or not.
+            </p>
+          </div>
+        </li>
+        <li class="pain">
+          <span class="pain-num">03</span>
+          <div class="pain-body">
+            <h3>Students have little access to activities beyond academics</h3>
+            <p>
+              Sports, arts, clubs and other extracurricular options are limited, informally tracked,
+              or simply unavailable — so students rarely get a structured way to discover and pursue
+              interests outside the syllabus.
+            </p>
+          </div>
+        </li>
+      </ol>
+    </div>
   </section>
-
-  <hr />
 
   <!-- ============ PRODUCT ============ -->
-  <section data-testid="product-section">
-    <h2>One suite. Plug in only what you need.</h2>
-    <p>
-      Edora is not a single product. It is a connected set of modules that share the same
-      data and interface. A school activates the modules it wants and pays only for the ones
-      that are active — there is no baseline fee for modules you don't use. New modules can
-      be switched on later without migrating to a different system.
-    </p>
+  <section id="product" data-testid="product-section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The product</p>
+        <h2>One suite. Plug in only what you need.</h2>
+      </div>
 
-    <h3>School Admin &amp; ERP — available now</h3>
-    <p>
-      The first module replaces manual administrative work: student records, admissions,
-      attendance, fees, timetables and school-wide communication in one place. This is where
-      most schools start with Edora.
-    </p>
+      <p class="lead product-intro">
+        Edora is not a single product. It is a connected set of modules that share the same
+        data and interface. A school activates the modules it wants and pays only for the ones
+        that are active — there is no baseline fee for modules you don't use. New modules can
+        be switched on later without migrating to a different system.
+      </p>
 
-    <h3>Assessment &amp; Evaluation engine — coming later</h3>
-    <p>
-      A module to help generate questions and support evaluation. It is in development and
-      not part of the current pilot. We will share more as it moves toward release.
-    </p>
+      <div class="module-system" data-testid="module-system">
+        <div class="spine" aria-hidden="true">
+          <span class="spine-label">Edora core</span>
+          <span class="spine-sub">Shared data + interface</span>
+        </div>
 
-    <h3>Extracurricular Discovery — coming later</h3>
-    <p>
-      A module to help students find and track activities beyond academics. Also in
-      development and not part of the current pilot.
-    </p>
+        <div class="module-stack">
+          <div class="module module--active" data-testid="module-erp">
+            <span class="mod-tag mod-tag--now">Available now</span>
+            <h3>School Admin &amp; ERP — available now</h3>
+            <p>
+              The first module replaces manual administrative work: student records, admissions,
+              attendance, fees, timetables and school-wide communication in one place. This is where
+              most schools start with Edora.
+            </p>
+          </div>
+
+          <div class="module module--soon" data-testid="module-assessment">
+            <span class="mod-tag mod-tag--soon">Coming later</span>
+            <h3>Assessment &amp; Evaluation engine — coming later</h3>
+            <p>
+              A module to help generate questions and support evaluation. It is in development and
+              not part of the current pilot. We will share more as it moves toward release.
+            </p>
+          </div>
+
+          <div class="module module--soon" data-testid="module-extracurricular">
+            <span class="mod-tag mod-tag--soon">Coming later</span>
+            <h3>Extracurricular Discovery — coming later</h3>
+            <p>
+              A module to help students find and track activities beyond academics. Also in
+              development and not part of the current pilot.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
-
-  <hr />
 
   <!-- ============ WHY EDORA IS DIFFERENT ============ -->
   <section data-testid="different-section">
-    <h2>Why Edora is different</h2>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Why Edora</p>
+        <h2>Why Edora is different</h2>
+      </div>
 
-    <h3>You pay for what's active, nothing else</h3>
-    <p>
-      Pricing is usage-based and modular — think of it as plugging in the tools you need,
-      when you need them, instead of buying one heavy all-or-nothing package.
-    </p>
+      <div class="diff-grid">
+        <div class="diff-card" data-testid="diff-pricing">
+          <h3>You pay for what's active, nothing else</h3>
+          <p>
+            Pricing is usage-based and modular — think of it as plugging in the tools you need,
+            when you need them, instead of buying one heavy all-or-nothing package.
+          </p>
+        </div>
 
-    <h3>Free data migration — in and out, guaranteed</h3>
-    <p>
-      We migrate your existing data into Edora at no cost. And if you ever decide to leave,
-      we give you all your data back, in a usable format, for free. No lock-in, no hostage
-      data, no exit fee.
-    </p>
+        <div class="diff-card diff-card--accent" data-testid="diff-migration">
+          <span class="card-tag">The guarantee</span>
+          <h3>Free data migration — in and out, guaranteed</h3>
+          <p>
+            We migrate your existing data into Edora at no cost. And if you ever decide to leave,
+            we give you all your data back, in a usable format, for free. No lock-in, no hostage
+            data, no exit fee.
+          </p>
+        </div>
 
-    <h3>Software that feels clean, not cluttered</h3>
-    <p>
-      Most school ERPs are crowded and hard to use. Edora is built to be uncluttered and
-      quick for teachers and admin staff to actually work in every day.
-    </p>
+        <div class="diff-card" data-testid="diff-ux">
+          <h3>Software that feels clean, not cluttered</h3>
+          <p>
+            Most school ERPs are crowded and hard to use. Edora is built to be uncluttered and
+            quick for teachers and admin staff to actually work in every day.
+          </p>
+        </div>
 
-    <h3>Bootstrapped and schools-first</h3>
-    <p>
-      We are a bootstrapped company focused on schools — not a generic enterprise SaaS
-      platform adapted to education. Our roadmap is set by what schools need.
-    </p>
+        <div class="diff-card" data-testid="diff-bootstrapped">
+          <h3>Bootstrapped and schools-first</h3>
+          <p>
+            We are a bootstrapped company focused on schools — not a generic enterprise SaaS
+            platform adapted to education. Our roadmap is set by what schools need.
+          </p>
+        </div>
+      </div>
+    </div>
   </section>
-
-  <hr />
 
   <!-- ============ WHO IT'S FOR ============ -->
   <section data-testid="audience-section">
-    <h2>Who Edora is for</h2>
-    <p>
-      Edora is built first for <strong>CBSE, ICSE, IB and Tamil-medium schools</strong>.
-    </p>
-    <p>
-      We are starting focused rather than broad. Support for state boards and for diaspora
-      schools abroad is planned for later phases.
-    </p>
-  </section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Who it's for</p>
+        <h2>Who Edora is for</h2>
+      </div>
 
-  <hr />
+      <div class="pill-row">
+        <span class="pill">CBSE</span>
+        <span class="pill">ICSE</span>
+        <span class="pill">IB</span>
+        <span class="pill">Tamil-medium</span>
+      </div>
+      <p style="margin:0 0 18px;">
+        Edora is built first for <strong>CBSE, ICSE, IB and Tamil-medium schools</strong>.
+      </p>
+      <p class="audience-note">
+        We are starting focused rather than broad. Support for state boards and for diaspora
+        schools abroad is planned for later phases.
+      </p>
+    </div>
+  </section>
 
   <!-- ============ PRICING ============ -->
-  <section data-testid="pricing-section">
-    <h2>Pricing</h2>
-    <p>
-      Pricing is <strong>usage-based</strong>: you pay for the modules you have active and
-      the scale at which you use them.
-    </p>
-    <p>
-      We don't publish fixed price numbers yet — and here's why. We are in the pilot stage,
-      and the right price depends on which modules a school turns on and how it uses them.
-      Rather than post a number that won't fit your school, we finalize pricing together
-      during your pilot conversation. No inflated list price, no pressure.
-    </p>
+  <section id="pricing" data-testid="pricing-section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Pricing</p>
+        <h2>Pricing</h2>
+      </div>
+
+      <div class="pricing-panel">
+        <p>
+          Pricing is <strong>usage-based</strong>: you pay for the modules you have active and
+          the scale at which you use them.
+        </p>
+        <p style="margin-bottom:0;">
+          We don't publish fixed price numbers yet — and here's why. We are in the pilot stage,
+          and the right price depends on which modules a school turns on and how it uses them.
+          Rather than post a number that won't fit your school, we finalize pricing together
+          during your pilot conversation. No inflated list price, no pressure.
+        </p>
+      </div>
+    </div>
   </section>
 
-  <hr />
+  <!-- ============ FAQ ============ -->
+  <section id="faq" data-testid="faq-section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2>Straight answers</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item" data-testid="faq-ownership">
+          <h3>Who owns the data we put into Edora?</h3>
+          <p>
+            Your school does. The data stays yours — we hold it to run your modules, nothing more.
+            We don't sell it, and we don't use one school's data to build features for another.
+          </p>
+        </div>
+        <div class="faq-item" data-testid="faq-migration-out">
+          <h3>What happens to our data if we leave?</h3>
+          <p>
+            You get all of it back, in a usable format, for free. Migrating out is part of the
+            guarantee — no exit fee, no waiting period, no holding your records hostage to keep you.
+          </p>
+        </div>
+        <div class="faq-item" data-testid="faq-commitment">
+          <h3>What do pilot schools actually commit to?</h3>
+          <p>
+            A scoping conversation to decide which modules fit, onboarding the ERP module with your
+            data, and honest feedback as you use it. Pricing is agreed with you before any paid use —
+            there's no long lock-in contract to join the pilot.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ============ PILOT CTA ============ -->
-  <section id="pilot" data-testid="pilot-section">
-    <h2>Apply to join the pilot cohort</h2>
-    <p>
-      Edora is currently in pilot with a small number of schools. We're taking on a limited
-      set of additional pilot schools now. If that's you, tell us a little about your school
-      and we'll be in touch.
-    </p>
+  <section id="pilot" class="pilot" data-testid="pilot-section">
+    <div class="wrap">
+      <div class="pilot-layout">
+        <div>
+          <p class="eyebrow">Join the pilot</p>
+          <h2>Apply to join the pilot cohort</h2>
+          <p class="lead" style="margin-top:22px;">
+            Edora is currently in pilot with a small number of schools. We're taking on a limited
+            set of additional pilot schools now. If that's you, tell us a little about your school
+            and we'll be in touch.
+          </p>
+          <p class="pilot-contact">
+            Prefer email? Write to us directly at
+            <a href="mailto:admin.edora@gmail.com" data-testid="pilot-email-link">admin.edora@gmail.com</a>.
+          </p>
+        </div>
 
-    <form action="mailto:admin.edora@gmail.com" method="post" enctype="text/plain" data-testid="pilot-form">
-      <p>
-        <label for="name">Your name</label><br />
-        <input type="text" id="name" name="name" required data-testid="pilot-name" />
-      </p>
-      <p>
-        <label for="school">School name</label><br />
-        <input type="text" id="school" name="school" required data-testid="pilot-school" />
-      </p>
-      <p>
-        <label for="board">Board (CBSE / ICSE / IB / Tamil-medium / other)</label><br />
-        <input type="text" id="board" name="board" data-testid="pilot-board" />
-      </p>
-      <p>
-        <label for="email">Email</label><br />
-        <input type="email" id="email" name="email" required data-testid="pilot-email" />
-      </p>
-      <p>
-        <label for="message">Anything you'd like us to know (optional)</label><br />
-        <textarea id="message" name="message" rows="4" data-testid="pilot-message"></textarea>
-      </p>
-      <p>
-        <button type="submit" data-testid="pilot-submit">Apply to join the pilot</button>
-      </p>
-    </form>
-
-    <p>
-      Prefer email? Write to us directly at
-      <a href="mailto:admin.edora@gmail.com" data-testid="pilot-email-link">admin.edora@gmail.com</a>.
-    </p>
+        <form class="pilot-form" data-testid="pilot-form" novalidate>
+          <p>
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" required data-testid="pilot-name" />
+          </p>
+          <p>
+            <label for="school">School name</label>
+            <input type="text" id="school" name="school" required data-testid="pilot-school" />
+          </p>
+          <p>
+            <label for="board">Board (CBSE / ICSE / IB / Tamil-medium / other)</label>
+            <input type="text" id="board" name="board" data-testid="pilot-board" />
+          </p>
+          <p>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required data-testid="pilot-email" />
+          </p>
+          <p>
+            <label for="message">Anything you'd like us to know (optional)</label>
+            <textarea id="message" name="message" rows="4" data-testid="pilot-message"></textarea>
+          </p>
+          <p>
+            <button type="submit" class="btn btn-accent btn-block" data-testid="pilot-submit">Apply to join the pilot</button>
+          </p>
+          <div class="form-status" data-testid="pilot-status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
   </section>
 
-  <hr />
-
-  <footer data-testid="footer">
-    <p>Edora — the operating system for schools. Currently in early-access pilot.</p>
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer" data-testid="footer">
+    <div class="wrap">
+      <p>Edora — the operating system for schools. Currently in early-access pilot.</p>
+    </div>
   </footer>
+
+  <script>
+    (function () {
+      var API = window.location.origin + "/api";
+      var form = document.querySelector('[data-testid="pilot-form"]');
+      if (!form) return;
+      var status = form.querySelector('[data-testid="pilot-status"]');
+      var btn = form.querySelector('[data-testid="pilot-submit"]');
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var data = {
+          name: form.name.value.trim(),
+          school: form.school.value.trim(),
+          board: form.board.value.trim(),
+          email: form.email.value.trim(),
+          message: form.message.value.trim()
+        };
+        if (!data.name || !data.school || !data.email) {
+          status.className = "form-status form-status--err";
+          status.textContent = "Please fill in your name, school and email.";
+          return;
+        }
+        btn.disabled = true;
+        status.className = "form-status";
+        status.textContent = "Sending…";
+
+        fetch(API + "/pilot-applications", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        })
+          .then(function (r) {
+            if (!r.ok) throw new Error("bad response");
+            return r.json();
+          })
+          .then(function () {
+            form.reset();
+            form.style.display = "none";
+            status.className = "form-status form-status--ok";
+            status.textContent = "Thanks — your application is in. We'll be in touch at the email you gave us.";
+          })
+          .catch(function () {
+            btn.disabled = false;
+            status.className = "form-status form-status--err";
+            status.textContent = "Something went wrong. Please email us directly at admin.edora@gmail.com.";
+          });
+      });
+    })();
+  </script>
 
 </body>
 </html>
