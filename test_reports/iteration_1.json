@@ -1,0 +1,43 @@
+{
+  "summary": "Full backend + frontend test of Edora static site via external preview host. Backend: 14 pytest cases (health, admin login, protected GET, create+persistence verification) — 11 passed, 3 failed (all validation/hardening gaps, no 5xx). Frontend (Playwright, 1920px + 375px): all 10 sections render, scroll reveals fire (all .reveal end at opacity 1 after fast scroll), module docking works (.is-docked true, all 3 module cards visible), hero entrance animation runs (heroIn keyframes, settles at opacity 1), focus rings visible (2px solid gold + 4px halo) on nav/links/buttons, form loading state correct (disabled + is-loading + aria-busy), inline validation blocks empty submit, admin login/wrong-password/logout all correct and submitted record appears in admin table, no horizontal overflow at 375px, tap targets >=44px, modules stack vertically, contrast audit found 0 WCAG AA failures, prefers-reduced-motion keeps all content visible. ONE HIGH bug: success message after pilot submit is invisible because pilot-status lives INSIDE the form which is set to display:none.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/pilot-applications", "issue": "No email format validation — payload email 'not-an-email' accepted with 200. Use pydantic EmailStr."},
+      {"endpoint": "POST /api/pilot-applications", "issue": "Blank/whitespace-only name & school accepted with 200 (empty rows appear in admin table). Add min_length + strip validation."},
+      {"endpoint": "POST /api/auth/login", "issue": "No brute-force lockout/rate limiting — 6 consecutive wrong passwords all returned 401 (no 429/423)."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "index.html pilot form", "issue": "After a successful submission the form is hidden via form.style.display='none', but the status element (data-testid=pilot-status) is a CHILD of that form, so the success text 'Thanks — your application is in...' is rendered but has 0x0 box and is NOT visible. User sees an empty column and no confirmation. Fix: move the .form-status div outside <form> (sibling), or hide only the form fields/fieldset.", "selector": "[data-testid=\"pilot-status\"]", "priority": "HIGH"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Landing @375px + @1920px", "issues": ["No issues found: 0 low-contrast text nodes, no horizontal overflow (scrollWidth=clientWidth=375), nav CTA 131x44 and brand 66x45 tappable"]},
+      {"screen": "Nav @375px", "issues": ["Product/Pricing/FAQ links are hidden on mobile with no hamburger/alternative — only brand + 'Join the pilot' remain. Confirm this is intentional; section navigation is unavailable to mobile users."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/backend_test.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "HIGH: Move data-testid=pilot-status outside the <form> so the success confirmation is visible after submit (currently hidden along with the form).",
+    "Add EmailStr + min_length/strip validation on PilotApplicationIn (name, school, email) so blank/invalid submissions are rejected with 422.",
+    "Consider login rate limiting/lockout on POST /api/auth/login (currently unlimited attempts).",
+    "Decide whether mobile nav should expose Product/Pricing/FAQ (currently hidden <=375px)."
+  ],
+  "critical_code_review_comments": [
+    "index.html: status node nested inside the form it hides — success feedback is unreachable (confirmed via computed style: display block but bounding box 0x0, is_visible False).",
+    "server.py: PilotApplicationIn uses bare str for email and no length constraints; server trusts client-side validation only.",
+    "server.py: admin bcrypt hash is generated at import (_admin_hash) and referenced by login() defined before assignment — works only because module-level code runs before requests; acceptable but fragile ordering.",
+    "server.py: CORS allow_origins=['*'] together with allow_credentials=True is an invalid/ignored combination; specify explicit origins if credentials are ever needed.",
+    "GET /api/pilot-applications correctly maps _id -> id (no raw ObjectId leak) — verified."
+  ],
+  "updated_files": ["/app/backend/tests/backend_test.py"],
+  "success_rate": {"backend": "79% (11/14)", "frontend": "92% (11/12 checks)"},
+  "seed_data_creation": "Created 1 UI submission (TEST_QA1) + 3 API test applications; all 4 deleted after testing — pilot_applications collection is now empty (0 docs).",
+  "should_call_test_agent_after_fix": false,
+  "should_main_agent_self_test": true,
+  "test_credentials": "admin.edora@gmail.com / ueHNN-Pz2EJ-QYNYd (from /app/memory/test_credentials.md) — works for /admin.html and POST /api/auth/login",
+  "context_for_next_testing_agent": "Static HTML site (no React). Test only via https://0136cf02-39a4-496d-8c31-f52a5c5b00ef.preview.emergentagent.com (localhost:3000 does not proxy /api). Backend regression suite: /app/backend/tests/backend_test.py (BASE_URL hardcoded to the preview host — update if the host changes). Playbook auth checks: this app is a single hard-coded admin using JWT in localStorage (no httpOnly cookie, no bcrypt DB hash, no seed_admin, no lockout) — items 2/4/5 of the playbook checklist do not apply by design except lockout which is genuinely missing. After a fix to pilot-status, re-verify success message visibility and clean up TEST_ rows in db.pilot_applications.",
+  "rca_of_the_issue": "pilot-status <div> is declared as the last child of <form data-testid=\"pilot-form\">. On success the handler sets form.style.display='none' before writing the status text, so the status element inherits the hidden ancestor and never paints (measured 0x0 rect). Repro: fill valid pilot form on / and submit — status text exists in DOM but nothing renders on screen."
+}

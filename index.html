@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>document.documentElement.classList.replace("no-js", "js");</script>
   <title>Edora — the operating system for schools</title>
   <meta name="description" content="Edora is a modular software suite for CBSE, ICSE, IB and Tamil-medium schools. Pay only for the modules you activate. Currently in early-access pilot." />
 
@@ -44,7 +45,7 @@
   </header>
 
   <!-- ============ PROBLEM ============ -->
-  <section data-testid="problem-section">
+  <section class="reveal" data-testid="problem-section">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">The problem</p>
@@ -90,7 +91,7 @@
   </section>
 
   <!-- ============ PRODUCT ============ -->
-  <section id="product" data-testid="product-section">
+  <section id="product" class="reveal" data-testid="product-section">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">The product</p>
@@ -144,7 +145,7 @@
   </section>
 
   <!-- ============ WHY EDORA IS DIFFERENT ============ -->
-  <section data-testid="different-section">
+  <section class="reveal" data-testid="different-section">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Why Edora</p>
@@ -190,7 +191,7 @@
   </section>
 
   <!-- ============ WHO IT'S FOR ============ -->
-  <section data-testid="audience-section">
+  <section class="reveal" data-testid="audience-section">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Who it's for</p>
@@ -214,7 +215,7 @@
   </section>
 
   <!-- ============ PRICING ============ -->
-  <section id="pricing" data-testid="pricing-section">
+  <section id="pricing" class="reveal" data-testid="pricing-section">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Pricing</p>
@@ -237,7 +238,7 @@
   </section>
 
   <!-- ============ FAQ ============ -->
-  <section id="faq" data-testid="faq-section">
+  <section id="faq" class="reveal" data-testid="faq-section">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">FAQ</p>
@@ -272,7 +273,7 @@
   </section>
 
   <!-- ============ PILOT CTA ============ -->
-  <section id="pilot" class="pilot" data-testid="pilot-section">
+  <section id="pilot" class="pilot reveal" data-testid="pilot-section">
     <div class="wrap">
       <div class="pilot-layout">
         <div>
@@ -289,32 +290,34 @@
           </p>
         </div>
 
-        <form class="pilot-form" data-testid="pilot-form" novalidate>
-          <p>
-            <label for="name">Your name</label>
-            <input type="text" id="name" name="name" required data-testid="pilot-name" />
-          </p>
-          <p>
-            <label for="school">School name</label>
-            <input type="text" id="school" name="school" required data-testid="pilot-school" />
-          </p>
-          <p>
-            <label for="board">Board (CBSE / ICSE / IB / Tamil-medium / other)</label>
-            <input type="text" id="board" name="board" data-testid="pilot-board" />
-          </p>
-          <p>
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" required data-testid="pilot-email" />
-          </p>
-          <p>
-            <label for="message">Anything you'd like us to know (optional)</label>
-            <textarea id="message" name="message" rows="4" data-testid="pilot-message"></textarea>
-          </p>
-          <p>
-            <button type="submit" class="btn btn-accent btn-block" data-testid="pilot-submit">Apply to join the pilot</button>
-          </p>
+        <div class="pilot-form-col">
+          <form class="pilot-form" data-testid="pilot-form" novalidate>
+            <p>
+              <label for="name">Your name</label>
+              <input type="text" id="name" name="name" required data-testid="pilot-name" />
+            </p>
+            <p>
+              <label for="school">School name</label>
+              <input type="text" id="school" name="school" required data-testid="pilot-school" />
+            </p>
+            <p>
+              <label for="board">Board (CBSE / ICSE / IB / Tamil-medium / other)</label>
+              <input type="text" id="board" name="board" data-testid="pilot-board" />
+            </p>
+            <p>
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required data-testid="pilot-email" />
+            </p>
+            <p>
+              <label for="message">Anything you'd like us to know (optional)</label>
+              <textarea id="message" name="message" rows="4" data-testid="pilot-message"></textarea>
+            </p>
+            <p>
+              <button type="submit" class="btn btn-accent btn-block" data-testid="pilot-submit">Apply to join the pilot</button>
+            </p>
+          </form>
           <div class="form-status" data-testid="pilot-status" aria-live="polite"></div>
-        </form>
+        </div>
       </div>
     </div>
   </section>
@@ -328,10 +331,42 @@
 
   <script>
     (function () {
+      /* ---- section scroll reveals + module docking (tied to scroll position) ---- */
+      var reveals = document.querySelectorAll(".reveal");
+      var moduleSystem = document.querySelector(".module-system");
+
+      if ("IntersectionObserver" in window) {
+        var revealObserver = new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: "0px 0px -8% 0px" });
+        reveals.forEach(function (el) { revealObserver.observe(el); });
+
+        if (moduleSystem) {
+          var dockObserver = new IntersectionObserver(function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-docked");
+                obs.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.25 });
+          dockObserver.observe(moduleSystem);
+        }
+      } else {
+        reveals.forEach(function (el) { el.classList.add("is-visible"); });
+        if (moduleSystem) moduleSystem.classList.add("is-docked");
+      }
+
+      /* ---- pilot application form ---- */
       var API = window.location.origin + "/api";
       var form = document.querySelector('[data-testid="pilot-form"]');
       if (!form) return;
-      var status = form.querySelector('[data-testid="pilot-status"]');
+      var status = document.querySelector('[data-testid="pilot-status"]');
       var btn = form.querySelector('[data-testid="pilot-submit"]');
 
       form.addEventListener("submit", function (e) {
@@ -348,7 +383,10 @@
           status.textContent = "Please fill in your name, school and email.";
           return;
         }
+
         btn.disabled = true;
+        btn.classList.add("is-loading");
+        btn.setAttribute("aria-busy", "true");
         status.className = "form-status";
         status.textContent = "Sending…";
 
@@ -369,6 +407,8 @@
           })
           .catch(function () {
             btn.disabled = false;
+            btn.classList.remove("is-loading");
+            btn.removeAttribute("aria-busy");
             status.className = "form-status form-status--err";
             status.textContent = "Something went wrong. Please email us directly at admin.edora@gmail.com.";
           });

@@ -50,6 +50,28 @@ Contact: admin.edora@gmail.com. Form uses mailto action (no backend wiring in th
   admin.edora@gmail.com is DEFERRED to Phase 3 (per user).
 - Static pass only: no scroll/hover animation yet (next step).
 
+## Phase 3 — Motion + Responsive/QA + Email Alerts + Admin View — 2026-06-21
+- Motion (vanilla JS/CSS, no libraries, gated behind .js + prefers-reduced-motion):
+  hero staggered entrance on load; section scroll reveals via IntersectionObserver
+  (.reveal -> .is-visible, one-time, tied to scroll position); modular "docking" animation
+  (module-system -> .is-docked: modules slide in, connectors draw, plugs pop, staggered).
+- Interactive states: button/card hover (advance/brighten only), keyboard focus rings
+  (2px gold + halo), CTA disabled + is-loading spinner + aria-busy.
+- Responsive pass verified to 375px: no overflow, >=44px tap targets, module stack, contrast
+  audit 0 WCAG AA failures. NOTE: mobile nav intentionally shows only brand + "Join the pilot"
+  (Product/Pricing/FAQ links hidden <=720px) — no hamburger by design.
+- Contrast fix: added --accent-ink (#6B5320) for accent-colored TEXT on light bg
+  (pain numbers, card tag, pricing emphasis); gold #C9A468 reserved for fills/CTAs.
+- Email alerts (Resend): POST /api/pilot-applications sends a notification to
+  admin.edora@gmail.com (background task, non-blocking) from onboarding@resend.dev.
+  Verified send returns a message id. CAVEAT: Resend account is on free/unverified sending
+  with a very low daily quota — verify a domain in Resend for real pilot volume.
+- Admin applications view: /app/admin.html (login -> JWT in localStorage -> table).
+  Backend: POST /api/auth/login (single admin from env), GET /api/pilot-applications now
+  PROTECTED via require_admin (Bearer). Creds in /app/memory/test_credentials.md.
+- Validation added: PilotApplicationIn uses EmailStr + non-blank name/school (422 on bad input).
+- Fixed HIGH bug from testing: success message moved outside the <form> so it shows after submit.
+
 ## Backlog / Next
 - P0: Visual design pass (Phase 2) — apply real styling/brand. Reference backup styled site.
 - P1: Wire pilot form to a real backend/endpoint or form service instead of mailto.
